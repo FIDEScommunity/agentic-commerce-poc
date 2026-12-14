@@ -4,18 +4,27 @@
 
 **FIDES Labs** developed this proof of concept as part of the *Verkenning Agentic Commerce* (Agentic Commerce Exploration), conducted for the **Netherlands Tax Administration (Belastingdienst)**.
 
-In the demo, Sophie asks a shopping agent to buy two office chairs for Delta Works. An authorised employee approves the purchase conditions and payment in advance. The agent can then compare eligible offers, place the order and initiate a simulated payment without asking again. This is the **Human Not Present (HNP)** part of the transaction.
+In the demo, Sophie asks a shopping agent to buy two office chairs for Delta Works. An authorised employee approves the purchase conditions and payment in advance. The Business Wallet then uses Delta Works’ **electronic company seal** to sign two open AP2 mandates. The shopping agent compares eligible offers and uses **its own signing key** to sign the corresponding closed mandates for the selected order and payment. It can then place the order and initiate a simulated payment without asking again. This is the **Human Not Present (HNP)** part of the transaction.
 
 ## How the four components fit together
 
 | Component | Role in the purchase | What you can inspect |
 | --- | --- | --- |
 | **European Digital Identity Wallet (EUDI Wallet)** | An employee could use a personal wallet to demonstrate their authority and approve specific terms. | Experimental wallet code binds a presentation to transaction data. The guided demo uses simulated employee approval. |
-| **European Business Wallet** | The organisation delegates authority to the agent. | The experimental Business Wallet records internal approvals and uses an organisation key to seal the mandates. |
-| **Agent Payments Protocol (AP2)** | The agent carries verifiable evidence of what it may buy and pay. | Checkout and payment mandates, spending limits and delegation evidence. |
+| **European Business Wallet** | The organisation delegates authority to the agent. | The experimental Business Wallet records internal approvals and seals the Open Checkout Mandate and Open Payment Mandate. |
+| **Agent Payments Protocol (AP2)** | The agent carries verifiable evidence of what it may buy and pay. | Two linked mandate chains show the limits set by Delta Works and the specific transaction signed by its agent. |
 | **Universal Commerce Protocol (UCP)** | The agent interacts with merchants to carry out the purchase. | Product discovery, checkout, delivery options and order records from two local shops. |
 
-The distinction between personal approval and organisational authority matters. An employee’s approval belongs to the internal audit trail. The organisation’s key signs the AP2 mandates presented by the agent. The resulting evidence lets a reviewer compare the order with the authority originally granted.
+## Who signs what?
+
+The employee approves the terms internally. The Business Wallet and the shopping agent then use separate keys to create two verifiable chains of authority.
+
+| Purpose | Open mandate · sealed by Delta Works | Closed mandate · signed by the shopping agent |
+| --- | --- | --- |
+| Checkout | **Open Checkout Mandate** specifies eligible merchants, products and quantities. | **Closed Checkout Mandate** identifies the exact checkout selected by the agent. |
+| Payment | **Open Payment Mandate** sets the spending limit, allowed payees and payment instruments. | **Closed Payment Mandate** specifies the payee, amount and instrument for that checkout. |
+
+Each open mandate includes the agent’s public key. A verifier can use it to check the agent’s signature and compare the selected transaction with the company’s original limits. The demo uses a local test seal. See [how the signatures are verified](docs/trust-and-verification.md).
 
 FIDES Labs designed the experiment to explore interoperability across providers. The local scenario requires no particular commercial wallet, AI provider or payment service. The wallet components model European wallet use cases. Integration with independent wallet providers and qualified trust services remains to be tested. See [protocol coverage and known deviations](docs/standards-and-protocols.md).
 
@@ -45,9 +54,12 @@ sequenceDiagram
     Buyer->>Agent: Requirements, spending limit and eligible shops
     Agent->>Wallet: Request approval
     Staff->>Wallet: Approve purchase and payment separately
-    Wallet-->>Agent: AP2 mandates sealed by Delta Works
+    Wallet->>Wallet: Apply company seal to both open AP2 mandates
+    Wallet-->>Agent: Open Checkout Mandate and Open Payment Mandate
     Agent->>Shops: Check eligible offers and delivery via UCP
-    Agent->>Shops: Submit selected order within mandate
+    Shops-->>Agent: Checkout offers
+    Agent->>Agent: Sign closed checkout and payment mandates with agent key
+    Agent->>Shops: Submit selected order with both mandate chains
     Shops->>Pay: Request simulated payment
     Shops-->>Agent: Order and receipt evidence
 ```
