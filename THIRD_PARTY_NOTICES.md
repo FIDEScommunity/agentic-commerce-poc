@@ -5,4 +5,4 @@
 - The two JSON schemas transcribed from EMVCo DPC Schema Framework v1.0 Draft 2 are included for the fictional card experiment. See [source and copyright notice](b2b_poc/schemas/EMVCO-DPC-SOURCE.md) and [EMVCo terms](https://www.emvco.com/terms-of-use/). Confirm redistribution rights before sharing with another organisation. No endorsement by a payment scheme, wallet vendor or standards body is implied.
 - Dependencies installed from requirements.txt retain their own licences. Product names and external reference links remain subject to the rights of their respective owners.
 
-No new open-source licence is granted for the original project code, documentation or demonstration assets. Confirm permissions with the relevant rights holders before onward distribution. This notice does not restrict rights granted by existing third-party licences.
+FIDES Labs licenses its original source code under the [Apache License, Version 2.0](LICENSE). This grant does not relicense third-party material, including the EMVCo schemas, or grant rights to names, logos or trademarks. Refer to the applicable terms for each component.

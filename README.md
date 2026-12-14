@@ -41,6 +41,16 @@ Use macOS or Linux with Bash, curl, [uv](https://docs.astral.sh/uv/) and Python 
 
 Open [Shopping Agent](http://localhost:5180) and [Business Wallet](http://localhost:5190) in the same browser. Follow the [demo guide](docs/demo-guide.md). Run `./scripts/check.sh` in another terminal. Use Ctrl+C or `./scripts/stop.sh` to stop this checkout.
 
+## Demo screenshots
+
+| 1. Compare chair models | 2. Set the total spending limit |
+| --- | --- |
+| [![Shopping Agent showing chair models and specifications](docs/images/chairs.png)](docs/images/chairs.png) | [![Shopping Agent requesting the budget for two chairs](docs/images/brief.png)](docs/images/brief.png) |
+| **3. Inspect the agent’s role in the Business Wallet** | **4. Check who issues each mandate** |
+| [![Business Wallet showing the active shopping agent and its owner](docs/images/admin-agents.png)](docs/images/admin-agents.png) | [![Credential types showing open mandates issued by the Business Wallet and closed mandates issued by the Shopping Agent](docs/images/admin-types.png)](docs/images/admin-types.png) |
+
+Select a screenshot to view it at full size. The names and accounts shown are fictional.
+
 ## What happens during a purchase
 
 ```mermaid
@@ -78,6 +88,21 @@ The default path simulates payment and delivery. A hosted payment with an extern
 | [Limitations](docs/scope-and-limitations.md) | Boundaries of the experiment and possible next tests |
 | [Verification](docs/verification.md) | Test results and conditions |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Included components and terms |
+
+## Future research
+
+- **Independent wallets and qualified seals.** Repeat the same approval with different EUDI Wallet and European Business Wallet providers. Verify the organisation’s qualified electronic seal across trust providers.
+- **Payments.** Test whether an independent payment provider and a payment network can verify the agent’s delegated authority and return evidence that matches the checkout.
+- **Electronic invoicing.** Reconcile the approved mandate, order, structured invoice and payment receipt. Identify which discrepancies an accounting system could flag automatically.
+- **Digital product passports.** Give the agent a purchasing requirement such as a verified material origin. Check whether it can evaluate the evidence before ordering and retain the evidence for review.
+
+## Contact & Collaboration
+
+For more information, joint research or interoperability testing with FIDES Labs, email [info@fides.community](mailto:info@fides.community) or visit [fides.community](https://fides.community).
+
+## License
+
+Copyright © 2026 FIDES Labs. The original source code developed by FIDES Labs is licensed under the [Apache License, Version 2.0](LICENSE). Third-party materials, including the EMVCo draft schemas, remain subject to their own [terms](THIRD_PARTY_NOTICES.md).
 
 ## Project status and attribution
 
