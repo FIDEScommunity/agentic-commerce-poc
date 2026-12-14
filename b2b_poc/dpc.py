@@ -1,4 +1,4 @@
-"""Local Canal Bank test issuance with local fixture checks.
+"""Local Canal Bank test issuance against EMVCo DPC v1.0 Draft 2 Annex A.
 
 No bank/network connection. Holder keys are local demo keys, not hardware-bound.
 Names and art are display metadata, not extra claims in the EMVCo payload.
@@ -21,16 +21,11 @@ ISSUER='https://canal-bank.example'
 CARDS=(('emma','Emma de Vries','4242','personal-canal-emma'),
        ('delta-works','Delta Works','8080','corporate-canal-delta-works'))
 
+def schema(name):return json.loads((ROOT/'schemas'/name).read_text())
+
 def validate(payload,display):
-    """Check only the local fictional fixture. No EMVCo schema is distributed."""
-    fields = {'vct','iss','cnf','iat','exp','credential_id','network','card_id'}
-    if set(payload) != fields or payload['iss'] != ISSUER or payload['vct'] != VCT:
-        raise ValueError('Unexpected demo credential')
-    if payload['network'] != 'visa' or payload['exp'] <= payload['iat']:
-        raise ValueError('Invalid demo card')
-    digits = display['card']['last_four']
-    if not isinstance(digits,str) or len(digits)!=4 or not digits.isascii() or not digits.isdigit():
-        raise ValueError('Invalid demo digits')
+    jsonschema.validate(payload,schema('emvco-dpc-card-draft2.json'),format_checker=jsonschema.FormatChecker())
+    jsonschema.validate(display,schema('emvco-dpc-display-draft2.json'),format_checker=jsonschema.FormatChecker())
     public_key(payload['cnf']['jwk'])
 
 def issue_all():
@@ -58,7 +53,7 @@ def issue_all():
         token=jwt.JWT(header={'alg':'ES256','typ':'dc+sd-jwt','kid':issuer.key_id},claims=claims)
         token.make_signed_token(issuer)
         credential=token.serialize()+'~'+'~'.join(disclosures)+'~'
-        records.append({'id':slug,'name':name,'simulation':True,'schema_version':'Local demo · 8 May 2026',
+        records.append({'id':slug,'name':name,'simulation':True,'schema_version':'EMVCo DPC v1.0 Draft 2 · 8 May 2026',
             'holder_binding':'local-demo-key','payload':payload,'display':display,'credential':credential})
     for record in records:verify(record)
     core.WALLET_STATE.mkdir(parents=True,exist_ok=True,mode=0o700)

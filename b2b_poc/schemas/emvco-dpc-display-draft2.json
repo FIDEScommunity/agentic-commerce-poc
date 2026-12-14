@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "com.emvco.dpc.card.meta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "card"
+  ],
+  "properties": {
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_four",
+        "card_art"
+      ],
+      "properties": {
+        "type": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "CREDIT",
+                "DEBIT",
+                "PREPAID"
+              ]
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "last_four": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "card_art": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LogoImg"
+          },
+          "minItems": 1
+        },
+        "alias": {
+          "type": "string"
+        },
+        "issuer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branding"
+          ],
+          "properties": {
+            "branding": {
+              "$ref": "#/$defs/Branding"
+            },
+            "country": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "website_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "support_email": {
+              "type": "string",
+              "format": "email"
+            },
+            "support_phone": {
+              "type": "string"
+            }
+          }
+        },
+        "co_branding": {
+          "$ref": "#/$defs/Branding"
+        },
+        "network_branding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "network",
+              "branding"
+            ],
+            "properties": {
+              "network": {
+                "type": "string"
+              },
+              "branding": {
+                "$ref": "#/$defs/Branding"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "LogoImg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "theme",
+        "image_url"
+      ],
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "DEFAULT",
+            "LIGHT",
+            "DARK"
+          ]
+        },
+        "image_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "Branding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logo": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LogoImg"
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

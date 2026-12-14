@@ -255,7 +255,7 @@ async def types(request:Request):
     from b2b_poc.ts12 import vct
     result[vct()]={'type':'object','description':'TEST ONLY: TS12 SCA credential; no payment authority','required':['vct','cnf','demo_subject','pan_last_four','scheme']}
     from b2b_poc import dpc
-    result[dpc.VCT]={'title':'Local demo card','type':'object','description':'Fictional fixture only'}
+    result[dpc.VCT]=dpc.schema('emvco-dpc-card-draft2.json')
     return result
 
 class Execution(BaseModel):

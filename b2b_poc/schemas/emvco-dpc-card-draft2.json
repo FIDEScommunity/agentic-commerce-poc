@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "com.emvco.dpc.card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vct",
+    "iss",
+    "cnf",
+    "credential_id",
+    "network"
+  ],
+  "properties": {
+    "vct": {
+      "type": "string",
+      "const": "com.emvco.dpc.card"
+    },
+    "iss": {
+      "type": "string",
+      "format": "uri"
+    },
+    "cnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jwk"
+      ],
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "kty"
+          ],
+          "properties": {
+            "kty": {
+              "type": "string"
+            },
+            "kid": {
+              "type": "string"
+            },
+            "use": {
+              "type": "string"
+            },
+            "key_ops": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "alg": {
+              "type": "string"
+            },
+            "crv": {
+              "type": "string"
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "n": {
+              "type": "string"
+            },
+            "e": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "iat": {
+      "type": "number"
+    },
+    "exp": {
+      "type": "number"
+    },
+    "credential_id": {
+      "type": "string"
+    },
+    "card_id": {
+      "type": "string"
+    },
+    "network": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      ]
+    }
+  }
+}

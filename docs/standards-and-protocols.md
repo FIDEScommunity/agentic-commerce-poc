@@ -9,6 +9,10 @@
 | [OpenID for Verifiable Presentations](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) | Experimental wallet interaction and transaction binding | No independent personal wallet is required or certified here |
 | [European Digital Identity Wallet specifications](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications) | Reference for payment approval experiments in ts12.py | No production identity or payment scheme integration |
 
+## Digital Payment Credentials
+
+The fictional Canal Bank example uses [EMVCo DPC Schema Framework v1.0 Draft 2](../b2b_poc/schemas/EMVCO-DPC-SOURCE.md). During issuance and verification, dpc.py validates the [card claims](../b2b_poc/schemas/emvco-dpc-card-draft2.json) and [display data](../b2b_poc/schemas/emvco-dpc-display-draft2.json) separately. Cryptographic verification is a separate step. The schemas are loaded locally without a provider account.
+
 ## AP2 and UCP compatibility
 
 The SDK delegation presentation did not fit the published UCP AP2 extension token pattern in the tested flow. The source schemas are preserved. Local request validation skips two opaque token/signature patterns, including the merchant pattern. The implementation checks signatures, delegation and business limits separately. This is a material deviation from strict schema validation. An independent shop may reject the same evidence.
