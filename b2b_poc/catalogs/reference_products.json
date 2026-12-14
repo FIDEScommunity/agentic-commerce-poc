@@ -1,0 +1,52 @@
+[
+  {
+    "id":"vidaxl-chair-349618","category":"chairs","brand":"vidaXL",
+    "name":"vidaXL verstelbare kantoorstoel — stof donkergrijs",
+    "identifiers":{"gtin":"8720287200543"},
+    "configuration":{"Kleur":"Donkergrijs","Bekleding":"Stof (100% polyester)","Conditie":"Nieuw"},
+    "specifications":{"seat_height_min_cm":46.5,"seat_height_max_cm":56,"seat_depth_cm":44,"seat_width_cm":51,"max_load_kg":110,"colour":"dark_grey","chair_use":"office_task"},
+    "description":"Verstelbare kantoorstoel met stoffen bekleding. Deze referentie betreft de donkergrijze uitvoering met EAN 8720287200543.",
+    "images":["https://www.vidaxl.nl/on/demandware.static/-/Sites-vidaxl-catalog-master-sku/default/dw613f76f4/hi-res/436/6362/2045/349618/image_2_349618.jpg"],
+    "sources":[{"url":"https://www.vidaxl.nl/e/vidaxl-kantoorstoel-verstelbaar-stof-donkergrijs/8720287200543.html","label":"vidaXL — uitvoering en EAN","checked_at":"2026-11-03"}],
+    "search_terms":["stoel","stoelen","bureaustoel","kantoorstoel","chair","office chair","meubels","meubelen","furniture"],
+    "demo_prices_minor":{"dutch_office_store":14900,"tulip_office_store":14500}
+  },
+  {
+    "id":"vidaxl-desk-869411","category":"desks","brand":"vidaXL",
+    "name":"vidaXL bureau — zwart eiken, 60 × 50 × 76 cm",
+    "identifiers":{"gtin":"8721158251312"},
+    "configuration":{"Kleur":"Zwart eiken","Afmetingen":"60 × 50 × 76 cm","Materiaal":"Bewerkt hout","Conditie":"Nieuw"},
+    "specifications":{"width_cm":60,"depth_cm":50,"height_cm":76,"height_adjustable":false,"colour":"black_oak","table_use":"desk"},
+    "description":"Compact bureau voor binnengebruik. De gecontroleerde uitvoering is zwart eiken, 60 × 50 × 76 cm, van bewerkt hout.",
+    "images":["https://www.vidaxl.nl/on/demandware.static/-/Sites-vidaxl-catalog-master-sku/default/dwcf457c8d/hi-res/436/6362/4191/869411/image_1_869411.jpg"],
+    "sources":[{"url":"https://www.vidaxl.nl/e/vidaxl-bureau-zwart-eiken-60-x-50-x-76-cm/8721158251312.html","label":"vidaXL — afmetingen, materiaal en EAN","checked_at":"2026-11-03"}],
+    "search_terms":["bureau","tafel","tafels","desk","table","meubels","meubelen","furniture"],
+    "demo_prices_minor":{"dutch_office_store":8900,"tulip_office_store":8500}
+  },
+  {
+    "id":"lenovo-t14-21ml005ege","category":"laptops","brand":"Lenovo",
+    "name":"Lenovo ThinkPad T14 Gen 5 — 16 GB / 512 GB, Duits toetsenbord",
+    "identifiers":{"gtin":"0198153522682","mpn":"21ML005EGE"},
+    "configuration":{"Processor":"Intel Core Ultra 5 125U","Werkgeheugen":"16 GB DDR5","Opslag":"512 GB SSD","Kleur":"Zwart","Toetsenbord":"Duits","Besturingssysteem":"Windows 11 Pro, Duits","Conditie":"Nieuw"},
+    "specifications":{"cpu":"Intel Core Ultra 5 125U","ram_gb":16,"storage_gb":512,"keyboard_language":"German","colour":"black","screen":"14 inch WUXGA (1920 × 1200)"},
+    "description":"Exact Lenovo-model 21ML005EGE. De bron specificeert een Duits toetsenbord en Duitse Windows 11 Pro; dit is geen stilzwijgende vervanging door een Nederlandse of Amerikaanse uitvoering.",
+    "images":["https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_T14_Gen_5_Intel/ThinkPad_T14_Gen_5_Intel_CT1_01.png"],
+    "image_note":"Modelafbeelding; de tekstuele uitvoering en het artikelnummer zijn leidend.",
+    "sources":[{"url":"https://assets.office-discount.de/img/9/6/i1497382.pdf","label":"Lenovo PSREF-productblad — model, EAN en exacte configuratie","checked_at":"2026-11-03"},{"url":"https://psref.lenovo.com/Detail/2475?M=21ML005EGE","label":"Lenovo PSREF — fabrikantreferentie","checked_at":"2026-11-03"}],
+    "search_terms":["lenovo","thinkpad","laptop","laptops","notebook","computer","21ML005EGE","0198153522682"],
+    "demo_prices_minor":{"dutch_office_store":150000,"tulip_office_store":149000}
+  },
+  {
+    "id":"apple-air-m5-mdhe4lla","category":"laptops","brand":"Apple",
+    "name":"Apple MacBook Air 13-inch M5 — 16 GB / 512 GB, Midnight (VS)",
+    "identifiers":{"mpn":"MDHE4LL/A"},
+    "configuration":{"Processor":"Apple M5 — 10-core CPU / 8-core GPU","Werkgeheugen":"16 GB","Opslag":"512 GB SSD","Kleur":"Midnight","Regio":"VS — LL/A","Conditie":"Nieuw"},
+    "specifications":{"cpu":"Apple M5","cpu_cores":10,"gpu_cores":8,"ram_gb":16,"storage_gb":512,"colour":"midnight","region":"US"},
+    "description":"MacBook Air in de door Apple als MDHE4LL/A vermelde configuratie. Identificatie via merk en fabrikantartikelnummer; een GTIN wordt niet verzonnen. De VS-regio blijft onderdeel van de productkeuze.",
+    "images":["https://www.apple.com/v/macbook-air/z/images/meta/macbook_air_mx__ez5y0k5yy7au_og.png"],
+    "image_note":"Fabrikantafbeelding van de modelreeks; gekozen kleur en uitvoering staan expliciet vermeld.",
+    "sources":[{"url":"https://www.apple.com/education/purchase/contracts/docs/NASPO_PSS_Apple_Branded.pdf","label":"Apple NASPO-productlijst 09-2026 — MDHE4LL/A en configuratie","checked_at":"2026-11-03"}],
+    "search_terms":["apple","macbook","mac","laptop","laptops","notebook","computer","M5","MDHE4LL/A"],
+    "demo_prices_minor":{"dutch_office_store":130000,"tulip_office_store":129000}
+  }
+]

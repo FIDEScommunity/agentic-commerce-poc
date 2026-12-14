@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:delta-works:demo:pid-schema:1",
+  "title": "Delta Works Demo PID — test credential payload",
+  "description": "Fictional test identity. Not a government PID or certified EUDI PID. Payload before selective-disclosure packing.",
+  "type": "object",
+  "required": ["iss", "vct", "iat", "exp", "jti", "cnf", "demo_subject", "test_credential", "given_name", "family_name", "birthdate"],
+  "properties": {
+    "iss": {"type": "string"},
+    "vct": {"const": "urn:delta-works:demo:pid:1"},
+    "iat": {"type": "integer"},
+    "exp": {"type": "integer"},
+    "jti": {"type": "string"},
+    "cnf": {"type": "object", "required": ["jwk"], "properties": {"jwk": {"type": "object", "required": ["kty", "crv", "x", "y"]}}},
+    "demo_subject": {"type": "string", "pattern": "^urn:delta-works:test-person:"},
+    "test_credential": {"const": true},
+    "given_name": {"type": "string"},
+    "family_name": {"type": "string"},
+    "birthdate": {"type": "string", "format": "date"}
+  }
+}

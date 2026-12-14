@@ -1,0 +1,15 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delta Works · Shopping Agent</title><link rel="stylesheet" href="/static/style.css?v=mandate-chips-orange"></head><body class="requester-logged-out">
+<header><a class="brand" id="shopping-home" href="/" aria-label="Delta Works · Startpagina"><img src="/assets/branding/delta-works-logo.png" alt="Delta Works"><span class="divider"></span><div><strong>Shopping Agent</strong><small id="brand-subtitle">Inkoopassistent van Delta Works</small></div></a><div class="header-actions"><nav aria-label="Hoofdnavigatie / Main navigation"><button id="orders-tab" class="home-link">Mijn opdrachten</button></nav><div class="notification-menu"><button id="notification-bell" aria-label="Meldingen" aria-expanded="false" aria-controls="notification-panel"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notification-badge" hidden></span></button><section id="notification-panel" hidden aria-label="Meldingen"></section></div><div class="language-switch" role="group" aria-label="Taal / Language"><button id="nl" aria-pressed="true">NL</button><button id="en" aria-pressed="false">EN</button></div><div id="requester-account"></div></div></header>
+<section id="requester-panel" hidden></section>
+<main id="requester-home" aria-labelledby="requester-home-title" hidden>
+  <h1 id="requester-home-title">Wat wil je inkopen?</h1>
+  <p id="requester-home-description">Stel samen met de Shopping Agent een aankoopopdracht op voor Delta Works.</p>
+  <div class="requester-home-actions">
+    <button id="home-new-request" class="primary" data-new-request>Nieuwe opdracht</button>
+    <button id="home-orders" class="action">Mijn opdrachten</button>
+  </div>
+</main>
+<div id="error" role="alert" hidden></div>
+<main id="main" hidden><div id="conversation" aria-live="polite" aria-relevant="additions text"></div><div id="thinking" role="status" hidden><span class="dots">● ● ●</span> <span id="thinking-text">Even nadenken…</span></div></main>
+<section id="mandates-panel" hidden aria-labelledby="mandates-heading"></section><div class="composer-dock" hidden><div class="dock-inner"><div id="context" hidden></div><div id="actions"></div><form id="chat-form"><label id="message-label" class="sr-only" for="chat-input">Bericht aan Shopping Agent</label><textarea id="chat-input" rows="1" maxlength="4000" placeholder="Wat wil je inkopen voor Delta Works?" required></textarea><button id="send" type="submit" aria-label="Verstuur bericht">↑</button></form><div class="composer-meta"><span id="disclaimer">Jij geeft toestemming. Betalingen zijn gesimuleerd.</span><span id="keyboard-hint">Enter: versturen · Shift+Enter: nieuwe regel</span><span id="save-status">Gesprek wordt bewaard</span></div></div></div>
+<dialog id="draft-delete-dialog" aria-labelledby="draft-delete-title"></dialog><script type="module" src="/static/app.js?v=53"></script></body></html>

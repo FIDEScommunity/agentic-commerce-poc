@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../static/app.js',import.meta.url),'utf8');
+const saved=new Map([['delta-language','en']]);
+const ctx={localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},render(){},history:{replaceState(){}}};
+vm.createContext(ctx);
+vm.runInContext("let state=null,activeView='orders';"+source.match(/const lang=\(\)=>.*?,t=k=>/)[0].replace(',t=k=>',';')+source.match(/function adopt\(s\)\{[^\n]+/)[0],ctx);
+assert.equal(vm.runInContext('lang()',ctx),'en');
+ctx.session={id:'old-draft',language:'nl'};
+vm.runInContext('adopt(session)',ctx);
+assert.equal(vm.runInContext('lang()',ctx),'en','Restored Dutch session must not override English login choice');
+assert.equal(saved.get('delta-language'),'en');
+saved.set('delta-language','nl');ctx.session.language='en';vm.runInContext('adopt(session)',ctx);
+assert.equal(vm.runInContext('lang()',ctx),'nl','Dutch preference also survives an English session');
+saved.delete('delta-language');assert.equal(vm.runInContext('lang()',ctx),'en','Session language is a fallback only');
