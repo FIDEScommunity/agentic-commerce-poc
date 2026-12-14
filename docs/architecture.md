@@ -12,6 +12,14 @@ All seven processes bind to loopback. The supervisor in b2b_poc/run.py starts th
 | 8093 | Local payment credentials | payment_demo.py, provider role |
 | 8094 | Local simulated processing | payment_demo.py, processor role |
 
+## European wallet roles and commerce protocols
+
+The personal wallet and the Business Wallet serve different actors. The experimental EUDI Wallet interaction in [mobile_wallet.py](../b2b_poc/mobile_wallet.py) uses OpenID4VP transaction_data to associate a presentation with a particular approval request. The guided scenario can run without an external personal wallet. A selectable demo role does not establish a real employee’s identity.
+
+The European Business Wallet use case is implemented locally in [wallet_core.py](../b2b_poc/wallet_core.py) and [certificates.py](../b2b_poc/certificates.py). The organisation issues AP2 mandates with its own test key. The merchant can check the delegated limits against the UCP checkout. The employee’s personal approval remains internal.
+
+To test provider independence, repeat the same purchase with an independent personal wallet, Business Wallet and merchant. Check the approval binding, the organisation’s trust chain and the merchant’s acceptance of the AP2 evidence separately. The [known UCP schema deviation](standards-and-protocols.md#ap2-and-ucp-compatibility) is relevant to that last check.
+
 ## Trace a purchase in the code
 
 1. The guided interface collects product requirements. The agent turns them into a scope with constraints. Local catalogues and delivery rules control which offers are feasible.
