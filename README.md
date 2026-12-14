@@ -15,6 +15,16 @@ In the demo, Sophie asks a shopping agent to buy two office chairs for Delta Wor
 | **Agent Payments Protocol (AP2)** | The agent carries verifiable evidence of what it may buy and pay. | Two linked mandate chains show the limits set by Delta Works and the specific transaction signed by its agent. |
 | **Universal Commerce Protocol (UCP)** | The agent interacts with merchants to carry out the purchase. | Product discovery, checkout, delivery options and order records from two local shops. |
 
+## Wallet integration and interoperability
+
+The primary objective of this initial exploration was to assess the potential impact of agentic commerce on taxation, tax compliance, revenue collection and supervision by the Netherlands Tax Administration.
+
+A technical proof of concept was developed to support this exploration, facilitate discussions and gain practical insights into the opportunities and challenges associated with autonomous commercial transactions.
+
+For this purpose, experimental Business Wallet functionality was implemented using available specifications and open-source components. Integration and interoperability testing with independently developed Business Wallets and personal wallets were outside the primary scope of this exploration.
+
+A natural next step would be to explore integration and interoperability with different European Business Wallet and EUDI Wallet implementations, in collaboration with wallet providers and other ecosystem participants.
+
 ## Who signs what?
 
 The employee approves the terms internally. The Business Wallet and the shopping agent then use separate keys to create two verifiable chains of authority.
