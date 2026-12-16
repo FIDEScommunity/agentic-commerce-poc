@@ -112,7 +112,7 @@ For more information, joint research or interoperability testing with FIDES Labs
 
 ## License
 
-Copyright © 2026 FIDES Labs. The original source code developed by FIDES Labs is licensed under the [Apache License, Version 2.0](LICENSE). Third-party materials, including the EMVCo draft schemas, remain subject to their own [terms](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 FIDES Labs. The original source code developed by FIDES Labs is licensed under the [Apache License, Version 2.0](LICENSE). Third-party materials remain subject to their respective [licenses and terms](THIRD_PARTY_NOTICES.md).
 
 ## Project status and attribution
 
